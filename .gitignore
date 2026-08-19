@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Generated/regenerable artifacts (see overseer/data/kdd.py, overseer/ml/ensemble.py)
+kdd99_10percent.csv
+overseer_models.pkl
+overseer_models_autoencoder.keras
+overseer_attack_logs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/

@@ -1,0 +1,27 @@
+# Core
+numpy
+pandas
+scikit-learn
+joblib
+tensorflow
+networkx
+
+# API gateway
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# Sensors
+scapy
+requests
+
+# Storage (all optional at runtime — only imported if configured)
+elasticsearch
+neo4j
+psycopg2-binary
+redis
+
+# Tests
+pytest
+httpx

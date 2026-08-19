@@ -1,0 +1,51 @@
+# Optional storage backends for OverSeer. Nothing here is required — the
+# platform runs on an in-memory store with zero configuration. Bring up
+# whichever backends you want real persistence for, then point .env at them:
+#
+#   docker compose up -d elasticsearch neo4j postgres redis
+#
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.14.3
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - overseer_es_data:/usr/share/elasticsearch/data
+
+  neo4j:
+    image: neo4j:5-community
+    environment:
+      - NEO4J_AUTH=neo4j/overseer_dev_password
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - overseer_neo4j_data:/data
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=overseer
+      - POSTGRES_USER=overseer
+      - POSTGRES_PASSWORD=overseer_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - overseer_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - overseer_redis_data:/data
+
+volumes:
+  overseer_es_data:
+  overseer_neo4j_data:
+  overseer_postgres_data:
+  overseer_redis_data:
